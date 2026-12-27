@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   CalendarCheck2,
   CalendarCog,
-  CalendarDays,
   LayoutDashboard,
   LogOut,
   ShieldCheck,
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import Badge from '../common/Badge';
+import BrandLogo from '../common/BrandLogo';
 import ConfirmModal from '../common/ConfirmModal';
 import { useAuth } from '../../context/AuthContext';
 import { getInitials, getRoleBadgeVariant } from '../../utils/formatters';
@@ -32,12 +32,7 @@ export default function DashboardLayout() {
     <div className="dashboard-shell">
       <aside className="sidebar">
         <Link to={homePath} className="brand">
-          <span className="brand-mark">
-            <CalendarDays size={20} strokeWidth={2.2} />
-          </span>
-          <span>
-            Event<span style={{ color: '#818cf8' }}>Flow</span>
-          </span>
+          <BrandLogo theme="dark" size={34} />
         </Link>
 
         <nav className="sidebar-nav" aria-label="Workspace navigation">

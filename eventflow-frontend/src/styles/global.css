@@ -1800,3 +1800,413 @@ button {
     padding: 0 20px;
   }
 }
+
+/* ==========================================================================
+   Custom EventFlow Brand Logo
+   ========================================================================== */
+.ef-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ef-logo-mark {
+  flex-shrink: 0;
+  border-radius: 11px;
+  box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.42);
+}
+
+.ef-logo-text {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--color-dark);
+}
+
+.ef-logo-text.dark-bg {
+  color: #ffffff;
+}
+
+.ef-logo-accent {
+  background: linear-gradient(90deg, #4f46e5 0%, #0ea5e9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ef-logo-text.dark-bg .ef-logo-accent {
+  background: linear-gradient(90deg, #818cf8 0%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   Dark Sub-Page Hero (About, Contact, FAQ, Legal)
+   ========================================================================== */
+.page-hero-dark {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(79, 70, 229, 0.25), transparent 45%),
+    radial-gradient(circle at 88% 15%, rgba(14, 165, 233, 0.2), transparent 42%),
+    linear-gradient(135deg, #0b1120 0%, #111827 55%, #1e1b4b 100%);
+  color: #ffffff;
+  padding: 64px 0 68px;
+}
+
+.page-hero-dark h1 {
+  color: #ffffff;
+  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  max-width: 760px;
+  margin-top: 14px;
+  margin-bottom: 12px;
+}
+
+.page-hero-dark p {
+  color: #cbd5e1;
+  font-size: 16.5px;
+  max-width: 640px;
+  line-height: 1.65;
+}
+
+/* Trusted Partners Strip */
+.partners-strip {
+  padding: 28px 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.partners-label {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-subtle);
+  margin-bottom: 16px;
+}
+
+.partners-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 28px;
+}
+
+.partner-pill {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  opacity: 0.85;
+  letter-spacing: -0.01em;
+}
+
+/* Split Editorial Showcase */
+.split-showcase {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.split-showcase.reverse {
+  grid-template-columns: 1fr 1.05fr;
+}
+
+.eyebrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  margin-bottom: 14px;
+}
+
+.split-heading {
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.split-text {
+  color: var(--color-text-muted);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.showcase-media-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  background: var(--color-dark);
+}
+
+.showcase-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* How It Works Steps */
+.steps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.step-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.step-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-num {
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 800;
+  margin-right: 4px;
+}
+
+.step-row h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.step-row p {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* Testimonials */
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.testimonial-stars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--color-warning);
+}
+
+.testimonial-quote {
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--color-text);
+  flex: 1;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.testimonial-author strong {
+  display: block;
+  font-size: 14px;
+  color: var(--color-dark);
+}
+
+.testimonial-author small {
+  font-size: 12.5px;
+  color: var(--color-text-muted);
+}
+
+/* About Stats & Role Cards */
+.about-stat-item {
+  text-align: center;
+  padding: 12px;
+}
+
+.about-stat-item strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.about-stat-item span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.role-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.role-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* Contact Page */
+.contact-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.contact-info-card h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.contact-info-card p {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+.contact-main-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faq-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--transition-fast);
+}
+
+.faq-item.open {
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-xs);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border: none;
+  background: transparent;
+  color: var(--color-dark);
+  font-family: var(--font-heading);
+  font-size: 15.5px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform var(--transition-fast);
+}
+
+.faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+
+.faq-answer {
+  padding: 0 22px 18px;
+  font-size: 14.5px;
+  color: var(--color-text-muted);
+  line-height: 1.68;
+}
+
+.faq-help-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Legal Pages */
+.legal-doc {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.legal-section h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.legal-section p {
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+@media (max-width: 1024px) {
+  .split-showcase,
+  .split-showcase.reverse,
+  .contact-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-channels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-channels-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .legal-doc {
+    padding: 24px;
+  }
+}

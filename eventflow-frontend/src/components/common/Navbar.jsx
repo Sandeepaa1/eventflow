@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-  CalendarDays,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -12,6 +11,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { getInitials, getRoleBadgeVariant } from '../../utils/formatters';
 import Badge from './Badge';
+import BrandLogo from './BrandLogo';
 import ConfirmModal from './ConfirmModal';
 
 export default function Navbar() {
@@ -31,12 +31,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="brand" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark">
-            <CalendarDays size={20} strokeWidth={2.2} />
-          </span>
-          <span>
-            Event<span className="brand-accent">Flow</span>
-          </span>
+          <BrandLogo theme="light" size={36} />
         </Link>
 
         <nav className="nav-links" aria-label="Main navigation">
@@ -45,6 +40,15 @@ export default function Navbar() {
           </NavLink>
           <NavLink to="/events" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             Explore Events
+          </NavLink>
+          <NavLink to="/about" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
+            About
+          </NavLink>
+          <NavLink
+            to="/contact"
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+          >
+            Contact
           </NavLink>
           {isAuthenticated && (
             <NavLink
@@ -119,6 +123,15 @@ export default function Navbar() {
           </NavLink>
           <NavLink to="/events" className="nav-link" onClick={() => setMenuOpen(false)}>
             Explore Events
+          </NavLink>
+          <NavLink to="/about" className="nav-link" onClick={() => setMenuOpen(false)}>
+            About
+          </NavLink>
+          <NavLink to="/contact" className="nav-link" onClick={() => setMenuOpen(false)}>
+            Contact
+          </NavLink>
+          <NavLink to="/faq" className="nav-link" onClick={() => setMenuOpen(false)}>
+            Help &amp; FAQ
           </NavLink>
           {isAuthenticated && (
             <NavLink to="/my-bookings" className="nav-link" onClick={() => setMenuOpen(false)}>

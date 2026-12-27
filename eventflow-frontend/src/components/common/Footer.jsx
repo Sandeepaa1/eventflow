@@ -1,5 +1,6 @@
-import { CalendarDays, Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -10,12 +11,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <Link to="/" className="brand">
-              <span className="brand-mark">
-                <CalendarDays size={20} strokeWidth={2.2} />
-              </span>
-              <span>
-                Event<span style={{ color: '#818cf8' }}>Flow</span>
-              </span>
+              <BrandLogo theme="dark" size={36} />
             </Link>
             <p style={{ fontSize: 14, maxWidth: 320 }}>
               A modern event management and ticketing platform built for seamless discovery,
@@ -24,31 +20,37 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4>Platform</h4>
+            <h4>Company</h4>
             <ul className="footer-links">
               <li>
-                <Link to="/events">Browse Events</Link>
+                <Link to="/about">About EventFlow</Link>
               </li>
               <li>
-                <Link to="/my-bookings">My Bookings</Link>
+                <Link to="/events">Explore Events</Link>
               </li>
               <li>
-                <Link to="/dashboard">Organizer Dashboard</Link>
+                <Link to="/contact">Contact Us</Link>
+              </li>
+              <li>
+                <Link to="/faq">Help &amp; FAQ</Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4>Account</h4>
+            <h4>Account &amp; Legal</h4>
             <ul className="footer-links">
               <li>
                 <Link to="/login">Sign In</Link>
               </li>
               <li>
-                <Link to="/register">Create Account</Link>
+                <Link to="/register">Host an Event</Link>
               </li>
               <li>
-                <Link to="/dashboard/events">Manage Events</Link>
+                <Link to="/privacy">Privacy Policy</Link>
+              </li>
+              <li>
+                <Link to="/terms">Terms of Service</Link>
               </li>
             </ul>
           </div>
@@ -57,7 +59,7 @@ export default function Footer() {
             <h4>Contact</h4>
             <ul className="footer-links">
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <MapPin size={15} /> Colombo 03, Sri Lanka
+                <MapPin size={15} /> Level 8, Galle Road, Colombo 03
               </li>
               <li style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <Mail size={15} /> hello@eventflow.lk
@@ -71,7 +73,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>© {CURRENT_YEAR} EventFlow. All rights reserved.</span>
-          <span>Frontend: React + Vite · Ready for Spring Boot REST API</span>
+          <span>Built with React + Vite · Ready for Spring Boot REST API</span>
         </div>
       </div>
     </footer>
