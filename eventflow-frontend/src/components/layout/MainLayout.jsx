@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom';
 import AuthModal from '../common/AuthModal';
+import BackToTop from '../common/BackToTop';
 import Footer from '../common/Footer';
 import Navbar from '../common/Navbar';
 
@@ -12,6 +13,7 @@ export default function MainLayout() {
       </main>
       <Footer />
       <AuthModal />
+      <BackToTop />
     </div>
   );
 }
