@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom';
 import aboutTeamImg from '../assets/brand/about-team.jpg';
 import organizerStageImg from '../assets/brand/organizer-stage.jpg';
 import Badge from '../components/common/Badge';
+import { useAuth } from '../context/AuthContext';
 
 const STATS = [
   { value: '250+', label: 'Events Published' },
@@ -77,6 +78,7 @@ const ROLE_CARDS = [
 ];
 
 export default function AboutPage() {
+  const { openAuthModal } = useAuth();
   return (
     <>
       {/* Dark Hero Header */}
@@ -240,10 +242,14 @@ export default function AboutPage() {
                 festival, EventFlow gives you professional tools without enterprise complexity.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
-                <Link to="/register" className="btn btn-primary">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('register')}
+                  className="btn btn-primary"
+                >
                   Become an Organizer
                   <ArrowRight size={16} />
-                </Link>
+                </button>
                 <Link to="/faq" className="btn btn-secondary">
                   Read Help Center
                 </Link>

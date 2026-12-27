@@ -18,7 +18,7 @@ import { formatCurrency, formatDate, getCategoryBadgeVariant } from '../utils/fo
 
 export default function EventDetailsPage() {
   const { id } = useParams();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, openAuthModal } = useAuth();
   const navigate = useNavigate();
 
   const [event, setEvent] = useState(null);
@@ -274,9 +274,13 @@ export default function EventDetailsPage() {
                         View My Bookings
                       </button>
                     ) : (
-                      <Link to="/login" className="btn btn-primary btn-block">
+                      <button
+                        type="button"
+                        onClick={() => openAuthModal('login')}
+                        className="btn btn-primary btn-block"
+                      >
                         Sign In to Track Bookings
-                      </Link>
+                      </button>
                     )}
                     <button
                       type="button"

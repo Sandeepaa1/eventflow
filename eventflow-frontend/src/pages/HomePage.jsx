@@ -21,6 +21,7 @@ import checkinImg from '../assets/brand/event-checkin.jpg';
 import organizerStageImg from '../assets/brand/organizer-stage.jpg';
 import Badge from '../components/common/Badge';
 import EventCard from '../components/common/EventCard';
+import { useAuth } from '../context/AuthContext';
 import { eventService } from '../services/eventService';
 import { formatDate } from '../utils/formatters';
 
@@ -101,6 +102,7 @@ const HOME_FAQS = [
 ];
 
 export default function HomePage() {
+  const { openAuthModal } = useAuth();
   const [events, setEvents] = useState([]);
   const [openFaq, setOpenFaq] = useState(0);
 
@@ -134,8 +136,9 @@ export default function HomePage() {
                 Explore Events
                 <ArrowRight size={18} />
               </Link>
-              <Link
-                to="/register"
+              <button
+                type="button"
+                onClick={() => openAuthModal('register')}
                 className="btn btn-lg"
                 style={{
                   background: 'rgba(255,255,255,0.1)',
@@ -144,7 +147,7 @@ export default function HomePage() {
                 }}
               >
                 Host an Event
-              </Link>
+              </button>
             </div>
             <div className="hero-stats">
               <div className="hero-stat">
@@ -372,10 +375,14 @@ export default function HomePage() {
                 rates in real time, and manage attendee bookings from a sleek dedicated workspace.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 24 }}>
-                <Link to="/register" className="btn btn-primary">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('register')}
+                  className="btn btn-primary"
+                >
                   Start Hosting Free
                   <ArrowRight size={16} />
-                </Link>
+                </button>
                 <Link to="/about" className="btn btn-secondary">
                   Explore Features
                 </Link>
@@ -476,10 +483,14 @@ export default function HomePage() {
                 built-in booking management.
               </p>
             </div>
-            <Link to="/register" className="btn btn-white btn-lg">
+            <button
+              type="button"
+              onClick={() => openAuthModal('register')}
+              className="btn btn-white btn-lg"
+            >
               <CalendarCheck size={18} />
               Start Organizing
-            </Link>
+            </button>
           </div>
         </div>
       </section>

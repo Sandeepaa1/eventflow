@@ -9,7 +9,7 @@ import { bookingService } from '../services/bookingService';
 import { formatCurrency, formatDate } from '../utils/formatters';
 
 export default function MyBookingsPage() {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, openAuthModal } = useAuth();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(Boolean(user));
   const [cancelTarget, setCancelTarget] = useState(null);
@@ -65,9 +65,13 @@ export default function MyBookingsPage() {
             </div>
             <h3>Sign in to view your bookings</h3>
             <p>Track all your upcoming tickets, reference numbers, and event schedules.</p>
-            <Link to="/login" className="btn btn-primary btn-sm">
+            <button
+              type="button"
+              onClick={() => openAuthModal('login')}
+              className="btn btn-primary btn-sm"
+            >
               Sign In
-            </Link>
+            </button>
           </div>
         </div>
       </section>

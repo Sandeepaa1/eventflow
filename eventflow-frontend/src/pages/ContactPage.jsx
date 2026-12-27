@@ -12,6 +12,7 @@ import {
 import { Link } from 'react-router-dom';
 import Badge from '../components/common/Badge';
 import Toast from '../components/common/Toast';
+import { useAuth } from '../context/AuthContext';
 
 const CONTACT_CHANNELS = [
   {
@@ -41,6 +42,7 @@ const CONTACT_CHANNELS = [
 ];
 
 export default function ContactPage() {
+  const { openAuthModal } = useAuth();
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -244,9 +246,13 @@ export default function ContactPage() {
                   Create an Organizer account in under a minute and submit your first event for
                   quick admin approval.
                 </p>
-                <Link to="/register" className="btn btn-primary btn-sm">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('register')}
+                  className="btn btn-primary btn-sm"
+                >
                   Create Organizer Account
-                </Link>
+                </button>
               </div>
             </div>
           </div>
