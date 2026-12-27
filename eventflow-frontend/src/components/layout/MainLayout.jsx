@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import AuthModal from '../common/AuthModal';
 import Footer from '../common/Footer';
 import Navbar from '../common/Navbar';
 
@@ -10,6 +11,7 @@ export default function MainLayout() {
         <Outlet />
       </main>
       <Footer />
+      <AuthModal />
     </div>
   );
 }

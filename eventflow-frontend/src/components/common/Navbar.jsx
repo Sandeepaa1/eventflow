@@ -15,7 +15,7 @@ import BrandLogo from './BrandLogo';
 import ConfirmModal from './ConfirmModal';
 
 export default function Navbar() {
-  const { user, isAuthenticated, isAdmin, isOrganizer, logout } = useAuth();
+  const { user, isAuthenticated, isAdmin, isOrganizer, logout, openAuthModal } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const navigate = useNavigate();
@@ -96,12 +96,20 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/login" className="btn btn-ghost btn-sm">
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => openAuthModal('login')}
+              >
                 Sign In
-              </Link>
-              <Link to="/register" className="btn btn-primary btn-sm">
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => openAuthModal('register')}
+              >
                 Get Started
-              </Link>
+              </button>
             </>
           )}
         </div>
@@ -163,20 +171,26 @@ export default function Navbar() {
               </button>
             ) : (
               <>
-                <Link
-                  to="/login"
+                <button
+                  type="button"
                   className="btn btn-secondary btn-block"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openAuthModal('login');
+                  }}
                 >
                   Sign In
-                </Link>
-                <Link
-                  to="/register"
+                </button>
+                <button
+                  type="button"
                   className="btn btn-primary btn-block"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openAuthModal('register');
+                  }}
                 >
                   Get Started
-                </Link>
+                </button>
               </>
             )}
           </div>

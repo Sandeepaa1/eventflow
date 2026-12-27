@@ -5,6 +5,10 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => authService.getCurrentUser());
+  const [authModalMode, setAuthModalMode] = useState(null); // 'login' | 'register' | null
+
+  const openAuthModal = (mode = 'login') => setAuthModalMode(mode);
+  const closeAuthModal = () => setAuthModalMode(null);
 
   const login = async (credentials) => {
     const data = await authService.login(credentials);
@@ -41,6 +45,9 @@ export function AuthProvider({ children }) {
         login,
         register,
         logout,
+        authModalMode,
+        openAuthModal,
+        closeAuthModal,
       }}
     >
       {children}
